@@ -26,10 +26,7 @@ joblib>=1.3.0
 matplotlib>=3.6.0
 
 # For real-time processing
-threading
-queue
-time
-datetime
+# threading, queue, time, datetime are built-in Python modules
 
 # For production deployment
 flask>=2.3.0
