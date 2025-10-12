@@ -2,6 +2,8 @@
 
 A comprehensive, production-ready system for real-time fraud detection in phone calls using cutting-edge machine learning, signal processing, and modern web technologies. This project combines a sophisticated React frontend with a powerful Python backend to provide instant scam detection and user protection.
 
+https://youtu.be/YU1fMJLZbEQ
+
 ## 🚀 Project Overview
 
 Cybercup25 consists of two main components:
