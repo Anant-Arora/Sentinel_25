@@ -1,0 +1,2 @@
+-r requirements-temporal.txt
+pyarrow>=18,<27

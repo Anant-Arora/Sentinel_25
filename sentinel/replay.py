@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import time
 
 import numpy as np
@@ -13,7 +14,10 @@ from .server import WINDOW, Detector, classifier, transcribe
 def replay(path, language=None, annotate=False):
     audio = decode_audio(path, sampling_rate=16000)
     width = WINDOW * 16000
-    detector = Detector(classifier())
+    detector = Detector(
+        classifier(),
+        phone_context=language == "en" and os.getenv("PHONE_CONTEXT") == "1",
+    )
     delays = []
     first = None
     for offset in range(0, len(audio), width):

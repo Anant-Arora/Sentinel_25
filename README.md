@@ -4,6 +4,10 @@
 
 [Original hackathon demo](https://youtu.be/YU1fMJLZbEQ) · [Call interface](callguard-sentinel/src/App.tsx) · [Detection rules](sentinel/detector.py) · [Experiments](sentinel/research.py)
 
+## External audio validation
+
+[Phase 7 results and reproduction steps](results/phase7.md) compare four policies on English spam and non-spam recordings. Extra account, callback and risk cues are experimental. Set `PHONE_CONTEXT=1` and select English to enable them. The existing defaults stay unchanged. Set `WARM_MODELS=1` to load weights before the server accepts calls.
+
 ## Experimental multilingual model
 
 [Trained checkpoint](models/temporal.npz) · [Results and reproduction guide](results/README.md) · [Training pipeline](sentinel/benchmark.py)
