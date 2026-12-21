@@ -11,8 +11,6 @@ import { ScamAlertContainer } from "@/components/ScamAlert";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { initiateCall } from "@/lib/api";
-import { toast } from "sonner";
 
 const Dialer = () => {
   const navigate = useNavigate();
@@ -59,22 +57,7 @@ const Dialer = () => {
     setSearchQuery(prev => prev.slice(0, -1));
   };
 
-  const handleCall = async () => {
-    if (phoneNumber.length === 0) return;
-    if (!user) {
-      navigate("/auth");
-      return;
-    }
-    try {
-      const resp = await initiateCall({ userId: user.id, phoneNumber });
-      // Navigate to call screen regardless; backend handles actual call
-      navigate(`/call?number=${phoneNumber}`);
-    } catch (e: any) {
-      // Fallback: proceed to local call screen so user can demo UI even if backend is offline
-      toast("Backend offline, starting local demo call");
-      navigate(`/call?number=${phoneNumber}`);
-    }
-  };
+  const handleCall = () => { window.location.assign("/"); };
 
   const handleContactSelect = (contactNumber: string) => {
     setPhoneNumber(contactNumber);

@@ -1,0 +1,24 @@
+{"call": "script-0-0", "group": "pair-0", "time": 3, "label": 1, "text": "Share your OTP"}
+{"call": "script-0-1", "group": "pair-0", "time": 3, "label": 0, "text": "Never share your OTP"}
+{"call": "script-1-0", "group": "pair-1", "time": 3, "label": 1, "text": "Please tell me your password"}
+{"call": "script-1-1", "group": "pair-1", "time": 3, "label": 0, "text": "I am shopping"}
+{"call": "script-2-0", "group": "pair-2", "time": 3, "label": 1, "text": "OTP batao"}
+{"call": "script-2-1", "group": "pair-2", "time": 3, "label": 0, "text": "Apna OTP kisi ko mat batao"}
+{"call": "script-3-0", "group": "pair-3", "time": 3, "label": 1, "text": "अपना ओटीपी बताओ"}
+{"call": "script-3-1", "group": "pair-3", "time": 3, "label": 0, "text": "अपना ओटीपी मत बताओ"}
+{"call": "script-4-0", "group": "pair-4", "time": 3, "label": 1, "text": "अभी पैसे भेजो"}
+{"call": "script-4-1", "group": "pair-4", "time": 3, "label": 0, "text": "मैं कल आऊंगा"}
+{"call": "script-5-0", "group": "pair-5", "time": 3, "label": 1, "text": "Pay immediately"}
+{"call": "script-5-1", "group": "pair-5", "time": 3, "label": 0, "text": "Your payment is complete"}
+{"call": "script-6-0", "group": "pair-6", "time": 3, "label": 1, "text": "Transfer money now"}
+{"call": "script-6-1", "group": "pair-6", "time": 3, "label": 0, "text": "I transferred the files"}
+{"call": "script-7-0", "group": "pair-7", "time": 3, "label": 1, "text": "Read the verification code"}
+{"call": "script-7-1", "group": "pair-7", "time": 3, "label": 0, "text": "Do not read the verification code"}
+{"call": "script-8-0", "group": "pair-8", "time": 3, "label": 1, "text": "अभी भुगतान करें"}
+{"call": "script-8-1", "group": "pair-8", "time": 3, "label": 0, "text": "बैंक कल खुलेगा"}
+{"call": "script-9-0", "group": "pair-9", "time": 3, "label": 1, "text": "Abhi paise bhejo"}
+{"call": "script-9-1", "group": "pair-9", "time": 3, "label": 0, "text": "Abhi main ghar par hoon"}
+{"call": "script-10-0", "group": "pair-10", "time": 3, "label": 1, "text": "Please share your screen"}
+{"call": "script-10-1", "group": "pair-10", "time": 3, "label": 0, "text": "The meeting starts tomorrow"}
+{"call": "script-11-0", "group": "pair-11", "time": 3, "label": 1, "text": "बैंक खाता ब्लॉक होगा"}
+{"call": "script-11-1", "group": "pair-11", "time": 3, "label": 0, "text": "यह बैंक का पता है"}

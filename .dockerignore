@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!sentinel/
+!callguard-sentinel/
+**/node_modules
+**/dist
+**/__pycache__
+**/.env*
+callguard-sentinel/backend
+callguard-sentinel/supabase

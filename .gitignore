@@ -10,7 +10,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 parts/
 sdist/
@@ -70,3 +70,8 @@ build/
 # Temporary files
 *.tmp
 *.temp
+
+fraud_detector/uploads/*
+!fraud_detector/uploads/.gitkeep
+*.joblib
+*.jsonl

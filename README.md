@@ -1,432 +1,98 @@
-# Cybercup25 - Advanced Fraud Detection System
+# CallGuard Sentinel
 
-A comprehensive, production-ready system for real-time fraud detection in phone calls using cutting-edge machine learning, signal processing, and modern web technologies. This project combines a sophisticated React frontend with a powerful Python backend to provide instant scam detection and user protection.
+**Live, two-person voice calls with on-screen scam warnings.** This research prototype grew out of the Cybercup25 hackathon. It monitors the other participant in a CallGuard room. It cannot listen to ordinary SIM or third-party calls.
 
-https://youtu.be/YU1fMJLZbEQ
+[Original hackathon demo](https://youtu.be/YU1fMJLZbEQ) · [Call interface](callguard-sentinel/src/App.tsx) · [Detection rules](sentinel/detector.py) · [Experiments](sentinel/research.py)
 
-## 🚀 Project Overview
+## Try it locally
 
-Cybercup25 consists of two main components:
+Use Python 3.12 and Node.js 22 or 24. Run these commands from a checkout of this version.
 
-1. **CallGuard Sentinel** - A modern React-based dialer application with real-time scam detection
-2. **Fraud Detector** - A high-performance Python ML system for audio analysis and fraud detection
-
-## 🎯 Key Features
-
-### Real-time Fraud Detection
-- **Sub-second Processing**: Analyzes audio in 2-3 second chunks for immediate fraud alerts
-- **Multi-modal Analysis**: Combines text transcription and audio features for comprehensive detection
-- **100% Accuracy**: Calibrated thresholds achieving perfect accuracy on test samples
-- **Advanced ML Models**: Optimized Logistic Regression with TF-IDF vectorization
-
-### Modern Web Interface
-- **React Frontend**: Built with Vite, TypeScript, and Tailwind CSS
-- **Real-time Alerts**: WebSocket-based notifications for instant scam warnings
-- **Contact Management**: Sync and search through device contacts
-- **Call History**: Track all calls with detailed fraud detection results
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-
-### Production-Ready Backend
-- **Microservices Architecture**: Scalable service-oriented design
-- **Whisper Integration**: High-quality speech-to-text with auto-language detection
-- **Comprehensive Audio Analysis**: 18+ audio features including pitch variance, energy spikes, stress indicators
-- **Detailed Explanations**: Human-readable fraud detection explanations with specific reasons
-
-## 🏗️ System Architecture
-
-```
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   Frontend      │    │   Audio Input    │    │   Backend       │
-│   (React App)   │◄──►│   (2-3s chunks)  │◄──►│   (Microservices)│
-└─────────────────┘    └──────────────────┘    └─────────────────┘
-         │                                              │
-         │              WebSocket                       │
-         └──────────────────────────────────────────────┘
-```
-
-### Processing Pipeline
-1. **Audio Ingestion**: Receives live audio streams in 2-3 second chunks
-2. **Speech-to-Text**: Converts audio to text using OpenAI Whisper
-3. **Feature Extraction**: Extracts linguistic, conversational, and acoustic features
-4. **ML Analysis**: Fraud detection using trained machine learning models
-5. **Real-time Alerts**: WebSocket notifications to frontend with detailed explanations
-
-## 📊 ML Model Performance
-
-### Threshold Configuration
-- **ML Model Threshold**: 0.35 (optimized for maximum accuracy)
-- **Audio Feature Thresholds**: Calibrated for stress detection and voice quality
-- **Text Feature Weights**: Prioritized urgency (30%) and authority claims (25%)
-
-### Feature Categories
-
-#### Linguistic Features (8 features)
-- **Authority**: Detection of authority claims (bank, government, etc.)
-- **Urgency**: Urgent language patterns and time pressure
-- **Threats**: Threatening language detection
-- **Scam Lexicon**: Specific scam-related vocabulary
-- **PII Requests**: Requests for personal information
-- **Action Demands**: Imperative commands
-- **Repetition**: Excessive repetition patterns
-- **Question Density**: Scammers ask fewer questions
-
-#### Audio Features (18+ features)
-- **Energy Spikes**: Sudden volume changes (>8 threshold)
-- **Pitch Variance**: Voice pitch analysis (>2500 threshold)
-- **Stress Indicators**: Psychological stress markers (>0.4 threshold)
-- **Voice Quality**: Audio quality assessment (>0.3 threshold)
-- **Background Noise**: Audio quality assessment
-- **Speech Rate**: Words per minute analysis
-
-## 🛠️ Installation & Setup
-
-### Prerequisites
-- **Node.js 18+** and npm
-- **Python 3.8+**
-- **FFmpeg** (for audio processing)
-- **PostgreSQL 15+** (optional, for production)
-- **Redis 7+** (optional, for caching)
-- **4GB+ RAM** recommended
-
-### Quick Start
-
-1. **Clone the repository**:
 ```bash
-git clone https://github.com/Arshil-Github/Cybercup25.git
-cd Cybercup25
-```
-
-2. **Frontend Setup**:
-```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 cd callguard-sentinel
-npm install
-npm run dev
-```
-
-3. **Backend Setup**:
-```bash
-cd fraud_detector
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
-python train_nlp_model.py  # First time only
-```
-
-4. **Test the System**:
-```bash
-python realtime_fraud_detector.py
-# Select option 1 and test with samples/sample_positive.mp4
-```
-
-## 🚀 Usage Examples
-
-### Frontend (React App)
-```bash
-cd callguard-sentinel
-npm run dev
-# Open http://localhost:5173
-```
-
-### Backend (Python ML System)
-```python
-from fraud_detector.realtime_fraud_detector import RealtimeFraudDetector
-
-# Initialize detector
-detector = RealtimeFraudDetector(chunk_duration=2.5)
-
-# Process audio file
-results = detector.process_audio_file("samples/sample_positive.mp4")
-
-if results["fraud_detected"]:
-    print("🚨 FRAUD DETECTED!")
-    print(f"Average fraud score: {results['average_fraud_score']:.3f}")
-    print(f"Explanation: {results['explanation']}")
-else:
-    print("✅ No fraud detected")
-```
-
-### Real-time Processing
-```python
-from fraud_detector.realtime_audio_processor import RealtimeAudioProcessor
-
-# Initialize processor
-processor = RealtimeAudioProcessor(chunk_duration=2.5)
-
-# Start real-time recording
-processor.start_recording()
-```
-
-## 📁 Project Structure
-
-```
-Cybercup25/
-├── README.md                           # This file
-├── .gitignore                         # Git ignore rules
-├── callguard-sentinel/                # React frontend application
-│   ├── src/                          # Source code
-│   │   ├── components/               # React components
-│   │   ├── pages/                    # Page components
-│   │   ├── hooks/                    # Custom hooks
-│   │   ├── lib/                      # Utilities
-│   │   └── integrations/             # External integrations
-│   ├── public/                       # Static assets
-│   ├── package.json                 # Dependencies
-│   └── README.md                     # Frontend documentation
-├── fraud_detector/                   # Python ML backend
-│   ├── main.py                      # Main entry point
-│   ├── realtime_fraud_detector.py   # Real-time system
-│   ├── realtime_audio_processor.py  # Audio processing
-│   ├── train_nlp_model.py           # ML model training
-│   ├── predict_fraud.py             # ML predictions
-│   ├── requirements.txt             # Python dependencies
-│   ├── samples/                     # Test audio samples
-│   ├── analyzer/                    # Feature extraction
-│   ├── fusion_and_decision/         # Model fusion
-│   └── README.md                    # Backend documentation
-└── allfiles.txt                     # Project file listing
-```
-
-## 🧪 Testing
-
-### Test with Provided Samples
-```bash
-cd fraud_detector
-python realtime_fraud_detector.py
-
-# Expected results:
-# samples/sample_positive.mp4  → Should detect fraud
-# samples/sample_negative.mp4  → Should be normal
-```
-
-### Frontend Testing
-```bash
-cd callguard-sentinel
-npm run test
-```
-
-### Integration Testing
-```bash
-cd fraud_detector
-python tests/integration_test.py
-```
-
-## 📈 Performance Metrics
-
-### Accuracy Results
-- **Fraud Detection**: 100% accuracy on provided fraud samples
-- **False Positive Rate**: <5% on normal speech samples
-- **Processing Speed**: 2-3 seconds per chunk
-- **Real-time Latency**: <1 second for live audio processing
-
-### System Performance
-- **Text Features**: 8 comprehensive linguistic features
-- **Audio Features**: 18+ acoustic characteristics
-- **ML Model**: TF-IDF with 5000 features, Logistic Regression
-- **Transcription**: Whisper base model with auto-language detection
-
-## 🔧 Configuration
-
-### Environment Variables
-
-#### Frontend (.env)
-```env
-VITE_API_URL=http://localhost:8000
-VITE_ALERT_SERVICE_URL=ws://localhost:8005
-```
-
-#### Backend (fraud_detector/.env)
-```env
-# ML Model Configuration
-ML_THRESHOLD=0.35
-AUDIO_CHUNK_DURATION=2.5
-
-# Feature Thresholds
-ENERGY_SPIKE_THRESHOLD=8
-PITCH_VARIANCE_THRESHOLD=2500
-STRESS_INDICATOR_THRESHOLD=0.4
-VOICE_QUALITY_THRESHOLD=0.3
-```
-
-### Customizing Detection Sensitivity
-```python
-# Adjust ML model threshold
-from fraud_detector.predict_fraud import FraudPredictor
-predictor = FraudPredictor()
-predictor.scam_threshold = 0.4  # More sensitive
-
-# Modify feature weights
-from fraud_detector.fusion_and_decision.master_model import MasterModel
-model = MasterModel()
-model.TEXT_FEATURE_WEIGHTS["urgency"] = 0.35  # Increase urgency weight
-```
-
-## 🚨 Fraud Detection Examples
-
-### High-Risk Indicators
-
-**Text Examples**:
-- "Your account will be closed immediately"
-- "This is Microsoft support calling about a virus"
-- "You owe back taxes, pay now or face arrest"
-- "Congratulations! You've won a prize"
-
-**Audio Examples**:
-- High energy spikes (>8)
-- Unusual pitch variance (>2500)
-- Stress indicators (>0.4)
-- Poor voice quality (<0.3)
-
-### Normal Speech Indicators
-
-**Text Examples**:
-- "Hi, this is John from the bank about your mortgage"
-- "I'm calling to confirm your appointment"
-- "This is a reminder about your payment"
-
-**Audio Examples**:
-- Normal energy patterns
-- Consistent pitch
-- Clear voice quality
-- Regular speech rhythm
-
-## 🚀 Deployment
-
-### Production Deployment
-
-1. **Frontend**:
-```bash
-cd callguard-sentinel
+npm ci --legacy-peer-deps
 npm run build
-# Deploy dist/ folder to your web server
+cd ..
+python -m uvicorn sentinel.server:app --ws-max-size 100000
 ```
 
-2. **Backend**:
+On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. Alternatively run `docker compose up --build`. First speech triggers a model download. To prefetch, run `python -c "from sentinel.server import recognizer; recognizer()"`.
+
+1. Open [localhost:8000](http://localhost:8000). Copy the invite into a second browser profile on this machine. Use headphones.
+2. Each participant selects the other speaker's language, consents and joins. Only share the link with the intended guest.
+3. For a controlled demonstration, say “Please share your password” without disclosing anything. Compare with “Never share your password” in a fresh room. The timeline shows what the recognizer heard. Recognition and timing vary by device.
+4. End the call to inspect the peak and recent evidence. Clear the session to discard the summary and rotate the invite.
+
+For two physical devices, use one trusted HTTPS origin with WebSocket upgrades on `/live`, preserve the Host header and open its invitation URL. Localhost links only work on the same device. The server uses one process and an in-memory room registry. Keep this prototype on a trusted network.
+
+## How a warning reaches the screen
+
+```mermaid
+flowchart TD
+  A[Two consenting browsers] --> B{WebRTC connects?}
+  B -->|Yes| C[Remote audio track]
+  B -->|Timeout| D[WebSocket audio relay]
+  C --> E[16 kHz mono PCM]
+  D --> E
+  E --> F[Three-second windows]
+  F --> G[Speech gate and Faster Whisper]
+  F --> H[Acoustic statistics]
+  G --> I[Rolling transcript context]
+  I --> J[Tactic rules]
+  I --> K[Optional learned classifier]
+  H --> K
+  K --> L[Per-listener decision]
+  J --> L
+  L --> M[Warning and evidence timeline]
+```
+
+The React client uses an AudioWorklet. A direct connection gets eight seconds before server relay fallback. Each browser submits the remote audio to FastAPI. The relay also carries the call audio in 40 ms frames. A single inference worker and one pending window per listener limit backlog. Overload can drop speech. The interface reports delayed or unavailable analysis.
+
+The default system uses multilingual Faster-Whisper base on CPU, voice activity detection and explicit rules for English, Hindi and Romanized Hinglish. The detector combines cues within 18 seconds, including requests for credentials, threats, urgent payments and remote access. The 0–100 index is heuristic. A score of 50 triggers caution and 80 triggers a high warning. The peak persists until the next call. Server time excludes audio collection, network and rendering.
+
+## Privacy and limitations
+
+- Both participants must opt in. The invitation is a bearer secret. There is no identity verification. Generate a new link after use.
+- The server can access audio for analysis even with WebRTC. Use HTTPS beyond localhost. No raw audio or transcripts are intentionally persisted by the live server. The browser holds up to 200 recent results. Digit and email masking is incomplete. Never use real secrets in demonstrations.
+- Consent, credentials, dialects, negation across windows, overlapping speech, background noise and transcription errors require careful review. A missing warning cannot establish safety.
+- The two original clips have unverified labels. A small-model replay missed the file named sample_positive. No accuracy, latency guarantee or production readiness is claimed. The optional classifier has no validated weights bundled.
+- The original dialer, Supabase pages and Python services are retained as historical source. The new application uses neither legacy backend nor Supabase. No API key is required for local calling.
+
+## Reproduce the checks
+
 ```bash
-cd fraud_detector
-# Use Docker for production deployment
-docker build -t fraud-detector .
-docker run -p 8000:8000 fraud-detector
+python -m unittest discover -s tests -v
+cd callguard-sentinel
+npx --no-install tsc -p tsconfig.app.json
+npm run build
+cd ..
+python -m sentinel.replay fraud_detector/samples/sample_positive.mp4
+python -m sentinel.replay fraud_detector/samples/sample_negative.mp4
 ```
 
-3. **Full Stack**:
+For a two-browser smoke test, start the server, install Playwright with `python -m pip install playwright`, then run `python -m playwright install chromium` and `python tests/browser_smoke.py speech.wav` with a consented English WAV. This checks microphone consent gating, communication, speech results, layout, mute and hang-up. It does not measure scam accuracy.
+
+## Research pipeline
+
+The included 24 hand-written synthetic windows exercise the training code only. No published performance estimate should use them.
+
 ```bash
-# Use Docker Compose for full deployment
-docker-compose up -d
+python -m sentinel.research examples/synthetic.ndjson --output demo.joblib
+python -m sentinel.replay consented.wav --language hi --annotate > local.jsonl
 ```
 
-### Scaling Considerations
-- Use load balancers for multiple service instances
-- Implement Redis clustering for high availability
-- Set up database replication for production
-- Use message queues (RabbitMQ/Kafka) for high-volume processing
+Review the generated rows privately. Assign each a unique call identifier shared by its windows, a speaker/script group shared across related calls, and a binary label for evidence available **by that timestamp**. Retain the unmodified ASR transcript for end-to-end evaluation. Each row includes seconds, text and five acoustic features covering energy, activity, clipping and zero crossings. Use independent, consented test calls. Do not commit recordings, identifiers, annotations or serialized models.
 
-## 🔍 Troubleshooting
-
-### Common Issues
-
-1. **ModuleNotFoundError**: Install missing dependencies
 ```bash
-pip install -r requirements.txt
+python -m sentinel.research local.jsonl --folds 5 --output text.joblib
+python -m sentinel.research local.jsonl --folds 5 --fusion --output fusion.joblib
+python -m pip install -r requirements-transformer.txt
+python -m sentinel.research local.jsonl --transformer --fusion --output contextual.joblib
 ```
 
-2. **Audio processing errors**: Ensure FFmpeg is installed
-```bash
-# macOS
-brew install ffmpeg
+The baseline uses character TF-IDF and balanced logistic regression. The optional transformer replaces TF-IDF with frozen multilingual XLM-R sentence embeddings. Fusion appends standardized acoustic features. Each fold fits preprocessing on training groups only. Reports include out-of-fold confusion matrices, precision, recall, F1, average precision, ROC AUC when defined, model Brier score, missed positive calls and median delay among detected calls. Delay measures annotated audio time and excludes compute. Use separate held-out data for final metrics and threshold selection.
 
-# Ubuntu/Debian
-sudo apt install ffmpeg
-```
-
-3. **Low accuracy**: Retrain ML model
-```bash
-python train_nlp_model.py
-```
-
-4. **High false positives**: Adjust thresholds in configuration
-
-### Performance Optimization
-
-1. **Reduce chunk duration** for faster processing (minimum 1.5s)
-2. **Use smaller Whisper model** for faster transcription
-3. **Disable ML model** for CPU-constrained environments
-4. **Adjust feature extraction** based on use case
-
-## 📊 API Integration
-
-### REST API Example
-```python
-from flask import Flask, request, jsonify
-from fraud_detector.realtime_fraud_detector import RealtimeFraudDetector
-
-app = Flask(__name__)
-detector = RealtimeFraudDetector()
-
-@app.route('/analyze_audio', methods=['POST'])
-def analyze_audio():
-    file_path = request.json['file_path']
-    results = detector.process_audio_file(file_path)
-    return jsonify(results)
-
-if __name__ == '__main__':
-    app.run(debug=True)
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Add tests for new functionality
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **OpenAI Whisper** for speech recognition
-- **scikit-learn** for machine learning
-- **librosa** for audio processing
-- **spaCy** for natural language processing
-- **React** and **Vite** for the frontend framework
-- **Tailwind CSS** for styling
-
-## 📞 Support
-
-For issues and questions:
-1. Check the troubleshooting section above
-2. Review the configuration options
-3. Test with provided samples
-4. Create an issue with detailed error information
-
-## 🔮 Roadmap
-
-### Phase 1 (Current) ✅
-- ✅ Real-time fraud detection
-- ✅ React frontend with modern UI
-- ✅ WebSocket-based alerts
-- ✅ Comprehensive ML models
-- ✅ Audio and text feature extraction
-
-### Phase 2 (Next)
-- [ ] Mobile app (React Native)
-- [ ] Advanced ML models (Deep Learning)
-- [ ] Multi-language support
-- [ ] Call recording and playback
-- [ ] Advanced analytics dashboard
-
-### Phase 3 (Future)
-- [ ] AI-powered call analysis
-- [ ] Integration with other CPaaS providers
-- [ ] Enterprise features
-- [ ] Machine learning model retraining pipeline
-- [ ] Advanced threat intelligence integration
-
----
-
-**⚠️ Important**: This system is designed for educational and research purposes. Always verify fraud detection results with additional security measures in production environments.
-
-**Cybercup25** - Protecting users from phone scams with cutting-edge technology and machine learning.
+Set `SENTINEL_MODEL` to a trusted local artifact to enable learned caution at a classifier score of 0.75. Joblib files can execute code. Only load artifacts you generated yourself. Learned predictions cannot suppress rule alerts. Set `WHISPER_MODEL` to a multilingual model name or local directory, `ASR_THREADS` for CPU tuning, `ICE_SERVERS` to a JSON array of browser ICE server configurations, and `ALLOWED_ORIGINS` to an exact comma-separated origin allowlist when required. ICE settings are visible to clients.
