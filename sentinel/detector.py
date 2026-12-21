@@ -69,7 +69,8 @@ def acoustics(x):
 
 
 class Detector:
-    def __init__(self, model=None):
+    def __init__(self, model=None, *, phone_context=False):
+        self.phone_context = phone_context
         self.model = model
         self.history = deque(maxlen=8)
         self.last_hit = None
@@ -92,6 +93,15 @@ class Detector:
         ]:
             if required <= evidence:
                 score, reason = value, label
+        corroborated = False
+        if self.phone_context:
+            from .phone import phone_evidence
+
+            flags = phone_evidence(recent)
+            corroborated = bool(flags & {"Response prompt", "Risk claim"})
+            if len(flags) >= 2 and score < 50:
+                score, reason = 50, "Unverified call prompt or account warning"
+                evidence.update(flags)
         if isinstance(self.model, tuple):
             from .temporal import Stream
 
@@ -108,7 +118,14 @@ class Detector:
                 hit and self.last_hit is not None and 0 < second - self.last_hit <= 6
             )
             self.last_hit = second if hit else None
-            if confirmed and evidence and score < 55:
+            grounding = (
+                evidence - {"Disclosure request", "Time pressure"}
+                if self.phone_context
+                else evidence
+            )
+            if confirmed and (grounding or corroborated) and score < 55:
+                if corroborated:
+                    evidence.update(flags)
                 score, reason = (
                     55,
                     "Experimental conversation model flagged this sequence",

@@ -1,0 +1,330 @@
+{
+  "development": {
+    "calls": 23,
+    "windows": 195,
+    "empty": 13,
+    "asr_s_p50_p95": [
+      1.644,
+      2.821
+    ],
+    "asr_over_3s": 9,
+    "rules": {
+      "tp": 0,
+      "fn": 13,
+      "fp": 0,
+      "tn": 10,
+      "recall_95wilson": [
+        0.0,
+        0,
+        0.2281
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.2775
+      ],
+      "f1": 0.0,
+      "median_first_alert_audio_seconds_detected": null,
+      "positive_alerts_by_12s": 0
+    },
+    "rules_context": {
+      "tp": 8,
+      "fn": 5,
+      "fp": 0,
+      "tn": 10,
+      "recall_95wilson": [
+        0.6154,
+        0.3552,
+        0.8229
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.2775
+      ],
+      "f1": 0.7619,
+      "median_first_alert_audio_seconds_detected": 10.5,
+      "positive_alerts_by_12s": 7
+    },
+    "gru": {
+      "tp": 2,
+      "fn": 11,
+      "fp": 1,
+      "tn": 9,
+      "recall_95wilson": [
+        0.1538,
+        0.0433,
+        0.4223
+      ],
+      "fpr_95wilson": [
+        0.1,
+        0.0179,
+        0.4042
+      ],
+      "f1": 0.25,
+      "median_first_alert_audio_seconds_detected": 21.0,
+      "positive_alerts_by_12s": 1
+    },
+    "gru_context": {
+      "tp": 8,
+      "fn": 5,
+      "fp": 0,
+      "tn": 10,
+      "recall_95wilson": [
+        0.6154,
+        0.3552,
+        0.8229
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.2775
+      ],
+      "f1": 0.7619,
+      "median_first_alert_audio_seconds_detected": 10.5,
+      "positive_alerts_by_12s": 7
+    }
+  },
+  "holdout": {
+    "calls": 46,
+    "windows": 427,
+    "empty": 17,
+    "asr_s_p50_p95": [
+      1.965,
+      3.165
+    ],
+    "asr_over_3s": 27,
+    "rules": {
+      "tp": 3,
+      "fn": 23,
+      "fp": 0,
+      "tn": 20,
+      "recall_95wilson": [
+        0.1154,
+        0.04,
+        0.2898
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.1611
+      ],
+      "f1": 0.2069,
+      "median_first_alert_audio_seconds_detected": 18.0,
+      "positive_alerts_by_12s": 0
+    },
+    "rules_context": {
+      "tp": 19,
+      "fn": 7,
+      "fp": 0,
+      "tn": 20,
+      "recall_95wilson": [
+        0.7308,
+        0.5392,
+        0.863
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.1611
+      ],
+      "f1": 0.8444,
+      "median_first_alert_audio_seconds_detected": 15.0,
+      "positive_alerts_by_12s": 9
+    },
+    "gru": {
+      "tp": 10,
+      "fn": 16,
+      "fp": 2,
+      "tn": 18,
+      "recall_95wilson": [
+        0.3846,
+        0.2243,
+        0.5747
+      ],
+      "fpr_95wilson": [
+        0.1,
+        0.0279,
+        0.301
+      ],
+      "f1": 0.5263,
+      "median_first_alert_audio_seconds_detected": 15.0,
+      "positive_alerts_by_12s": 4
+    },
+    "gru_context": {
+      "tp": 19,
+      "fn": 7,
+      "fp": 0,
+      "tn": 20,
+      "recall_95wilson": [
+        0.7308,
+        0.5392,
+        0.863
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.1611
+      ],
+      "f1": 0.8444,
+      "median_first_alert_audio_seconds_detected": 12.0,
+      "positive_alerts_by_12s": 11
+    }
+  },
+  "promo": {
+    "calls": 19,
+    "windows": 174,
+    "empty": 1,
+    "asr_s_p50_p95": [
+      1.794,
+      3.245
+    ],
+    "asr_over_3s": 15,
+    "rules": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 1,
+      "tn": 18,
+      "recall_95wilson": null,
+      "fpr_95wilson": [
+        0.0526,
+        0.0094,
+        0.2464
+      ],
+      "f1": null,
+      "median_first_alert_audio_seconds_detected": null,
+      "positive_alerts_by_12s": 0
+    },
+    "rules_context": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 1,
+      "tn": 18,
+      "recall_95wilson": null,
+      "fpr_95wilson": [
+        0.0526,
+        0.0094,
+        0.2464
+      ],
+      "f1": null,
+      "median_first_alert_audio_seconds_detected": null,
+      "positive_alerts_by_12s": 0
+    },
+    "gru": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 2,
+      "tn": 17,
+      "recall_95wilson": null,
+      "fpr_95wilson": [
+        0.1053,
+        0.0294,
+        0.3139
+      ],
+      "f1": null,
+      "median_first_alert_audio_seconds_detected": null,
+      "positive_alerts_by_12s": 0
+    },
+    "gru_context": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 2,
+      "tn": 17,
+      "recall_95wilson": null,
+      "fpr_95wilson": [
+        0.1053,
+        0.0294,
+        0.3139
+      ],
+      "f1": null,
+      "median_first_alert_audio_seconds_detected": null,
+      "positive_alerts_by_12s": 0
+    }
+  },
+  "distinct": {
+    "calls": 45,
+    "windows": 421,
+    "empty": 17,
+    "asr_s_p50_p95": [
+      1.97,
+      3.17
+    ],
+    "asr_over_3s": 27,
+    "rules": {
+      "tp": 3,
+      "fn": 22,
+      "fp": 0,
+      "tn": 20,
+      "recall_95wilson": [
+        0.12,
+        0.0417,
+        0.2996
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.1611
+      ],
+      "f1": 0.2143,
+      "median_first_alert_audio_seconds_detected": 18.0,
+      "positive_alerts_by_12s": 0
+    },
+    "rules_context": {
+      "tp": 18,
+      "fn": 7,
+      "fp": 0,
+      "tn": 20,
+      "recall_95wilson": [
+        0.72,
+        0.5242,
+        0.8572
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.1611
+      ],
+      "f1": 0.8372,
+      "median_first_alert_audio_seconds_detected": 15.0,
+      "positive_alerts_by_12s": 8
+    },
+    "gru": {
+      "tp": 10,
+      "fn": 15,
+      "fp": 2,
+      "tn": 18,
+      "recall_95wilson": [
+        0.4,
+        0.234,
+        0.5926
+      ],
+      "fpr_95wilson": [
+        0.1,
+        0.0279,
+        0.301
+      ],
+      "f1": 0.5405,
+      "median_first_alert_audio_seconds_detected": 15.0,
+      "positive_alerts_by_12s": 4
+    },
+    "gru_context": {
+      "tp": 18,
+      "fn": 7,
+      "fp": 0,
+      "tn": 20,
+      "recall_95wilson": [
+        0.72,
+        0.5242,
+        0.8572
+      ],
+      "fpr_95wilson": [
+        0.0,
+        0,
+        0.1611
+      ],
+      "f1": 0.8372,
+      "median_first_alert_audio_seconds_detected": 12.0,
+      "positive_alerts_by_12s": 10
+    }
+  }
+}

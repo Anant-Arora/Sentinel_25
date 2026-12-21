@@ -6,6 +6,7 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,7 +16,23 @@ from fastapi.staticfiles import StaticFiles
 
 from .detector import Detector, acoustics
 
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+def warm_models():
+    # Run in the inference worker. Never reuse detector state across listeners.
+    recognizer()
+    model = classifier()
+    if model is not None:
+        Detector(model).update("Audio ready", 0, [0.0] * 5)
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    if os.getenv("WARM_MODELS") == "1":
+        await asyncio.get_running_loop().run_in_executor(worker, warm_models)
+    yield
+
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 rooms = {}
 worker = ThreadPoolExecutor(max_workers=1)
 MODEL = os.getenv("WHISPER_MODEL", "base")
@@ -70,7 +87,9 @@ def transcribe(data, language=None):
 
 async def analyze(ws, queue, language):
     loop = asyncio.get_running_loop()
-    detector = Detector()
+    detector = Detector(
+        phone_context=language == "en" and os.getenv("PHONE_CONTEXT") == "1"
+    )
     while True:
         second, data, received = await queue.get()
         try:
@@ -95,6 +114,7 @@ async def analyze(ws, queue, language):
 @app.get("/api/config")
 def config():
     return {
+        "phone_context": os.getenv("PHONE_CONTEXT") == "1",
         "ice": json.loads(os.getenv("ICE_SERVERS", "[]")),
         "asr": MODEL.split("/")[-1],
         "trained": bool(os.getenv("SENTINEL_MODEL")),
