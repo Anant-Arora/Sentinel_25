@@ -1,0 +1,19 @@
+{
+  "pairs": 10,
+  "order": [
+    "true_positive",
+    "false_positive"
+  ],
+  "rules": [
+    9,
+    0
+  ],
+  "combined": [
+    9,
+    0
+  ],
+  "ungated_combined": [
+    10,
+    8
+  ]
+}

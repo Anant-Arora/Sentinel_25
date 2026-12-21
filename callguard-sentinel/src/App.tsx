@@ -42,7 +42,11 @@ export default function App() {
         setEngine(
           "Whisper " +
             c.asr +
-            (c.trained ? " · Experimental ML" : " · Context rules"),
+            (c.temporal
+              ? " · MiniLM + GRU (experimental)"
+              : c.trained
+                ? " · Experimental ML"
+                : " · Context rules"),
         ),
       )
       .catch(() => setEngine("Service unavailable"));

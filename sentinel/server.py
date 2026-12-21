@@ -38,6 +38,10 @@ def recognizer():
 @lru_cache(maxsize=1)
 def classifier():
     path = os.getenv("SENTINEL_MODEL")
+    if path and path.endswith(".npz"):
+        from .temporal import load
+
+        return load(path)
     if path:
         import joblib
 
@@ -94,6 +98,7 @@ def config():
         "ice": json.loads(os.getenv("ICE_SERVERS", "[]")),
         "asr": MODEL.split("/")[-1],
         "trained": bool(os.getenv("SENTINEL_MODEL")),
+        "temporal": os.getenv("SENTINEL_MODEL", "").endswith(".npz"),
     }
 
 

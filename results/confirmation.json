@@ -1,0 +1,30 @@
+{
+  "en": {
+    "tn_fp_fn_tp": [
+      157,
+      2,
+      9,
+      151
+    ],
+    "f1": 0.9649,
+    "false_alarm_rate": 0.0126,
+    "recall": 0.9437,
+    "peak_auc": 0.9403,
+    "peak_ap": 0.9539,
+    "median_first_turn_detected": 4.0
+  },
+  "hinglish": {
+    "tn_fp_fn_tp": [
+      22,
+      0,
+      124,
+      3
+    ],
+    "f1": 0.0462,
+    "false_alarm_rate": 0.0,
+    "recall": 0.0236,
+    "peak_auc": 0.7323,
+    "peak_ap": 0.9209,
+    "median_first_turn_detected": 1.0
+  }
+}

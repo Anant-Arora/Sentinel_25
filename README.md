@@ -4,6 +4,12 @@
 
 [Original hackathon demo](https://youtu.be/YU1fMJLZbEQ) · [Call interface](callguard-sentinel/src/App.tsx) · [Detection rules](sentinel/detector.py) · [Experiments](sentinel/research.py)
 
+## Experimental multilingual model
+
+[Trained checkpoint](models/temporal.npz) · [Results and reproduction guide](results/README.md) · [Training pipeline](sentinel/benchmark.py)
+
+A frozen multilingual MiniLM encoder feeds a trained causal GRU. Each listener has independent conversation memory. The model is opt-in because short speech windows and native-script Hindi differ from the training texts. No real-call accuracy has been established. Compare the transcript and audio results before interpreting a score.
+
 ## Try it locally
 
 Use Python 3.12 and Node.js 22 or 24. Run these commands from a checkout of this version.
@@ -58,7 +64,7 @@ The default system uses multilingual Faster-Whisper base on CPU, voice activity 
 - Both participants must opt in. The invitation is a bearer secret. There is no identity verification. Generate a new link after use.
 - The server can access audio for analysis even with WebRTC. Use HTTPS beyond localhost. No raw audio or transcripts are intentionally persisted by the live server. The browser holds up to 200 recent results. Digit and email masking is incomplete. Never use real secrets in demonstrations.
 - Consent, credentials, dialects, negation across windows, overlapping speech, background noise and transcription errors require careful review. A missing warning cannot establish safety.
-- The two original clips have unverified labels. A small-model replay missed the file named sample_positive. No accuracy, latency guarantee or production readiness is claimed. The optional classifier has no validated weights bundled.
+- The two original clips have unverified labels. A small-model replay missed the file named sample_positive. No accuracy, latency guarantee or production readiness is claimed. The included temporal checkpoint was evaluated on held-out text and synthetic controls only.
 - The original dialer, Supabase pages and Python services are retained as historical source. The new application uses neither legacy backend nor Supabase. No API key is required for local calling.
 
 ## Reproduce the checks
@@ -95,4 +101,4 @@ python -m sentinel.research local.jsonl --transformer --fusion --output contextu
 
 The baseline uses character TF-IDF and balanced logistic regression. The optional transformer replaces TF-IDF with frozen multilingual XLM-R sentence embeddings. Fusion appends standardized acoustic features. Each fold fits preprocessing on training groups only. Reports include out-of-fold confusion matrices, precision, recall, F1, average precision, ROC AUC when defined, model Brier score, missed positive calls and median delay among detected calls. Delay measures annotated audio time and excludes compute. Use separate held-out data for final metrics and threshold selection.
 
-Set `SENTINEL_MODEL` to a trusted local artifact to enable learned caution at a classifier score of 0.75. Joblib files can execute code. Only load artifacts you generated yourself. Learned predictions cannot suppress rule alerts. Set `WHISPER_MODEL` to a multilingual model name or local directory, `ASR_THREADS` for CPU tuning, `ICE_SERVERS` to a JSON array of browser ICE server configurations, and `ALLOWED_ORIGINS` to an exact comma-separated origin allowlist when required. ICE settings are visible to clients.
+Set `SENTINEL_MODEL` to a trusted local Joblib artifact to enable learned caution at a classifier score of 0.75. Joblib files can execute code. Only load artifacts you generated yourself. Learned predictions cannot suppress rule alerts. Set `WHISPER_MODEL` to a multilingual model name or local directory, `ASR_THREADS` for CPU tuning, `ICE_SERVERS` to a JSON array of browser ICE server configurations, and `ALLOWED_ORIGINS` to an exact comma-separated origin allowlist when required. ICE settings are visible to clients.

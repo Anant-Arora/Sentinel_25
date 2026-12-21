@@ -1,0 +1,151 @@
+{
+  "silence": 0,
+  "asr_gru_rules": {
+    "precision": 0.4864864864864865,
+    "recall": 0.75,
+    "f1": 0.5901639344262295,
+    "confusion": [
+      [
+        5,
+        19
+      ],
+      [
+        6,
+        18
+      ]
+    ],
+    "missed_calls": 6,
+    "median_detected_delay_s": 0.0,
+    "roc_auc": 0.6119791666666667,
+    "average_precision": 0.6376407657657658
+  },
+  "cold_compute_s": 10.296529382000244,
+  "warm_p50_p95_s": [
+    1.1521806079999806,
+    1.5328801039999682
+  ],
+  "text": {
+    "windows": 48,
+    "groups": 12,
+    "rules": {
+      "precision": 0.9,
+      "recall": 0.375,
+      "f1": 0.5294117647058824,
+      "confusion": [
+        [
+          23,
+          1
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "missed_calls": 15,
+      "median_detected_delay_s": 0.0,
+      "roc_auc": 0.6684027777777779,
+      "average_precision": 0.6649305555555556
+    },
+    "model": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": [
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "missed_calls": 24,
+      "median_detected_delay_s": null,
+      "roc_auc": 0.5243055555555556,
+      "average_precision": 0.5744025621330178
+    },
+    "brier": 0.25076056842940203,
+    "combined": {
+      "precision": 0.9,
+      "recall": 0.375,
+      "f1": 0.5294117647058824,
+      "confusion": [
+        [
+          23,
+          1
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "missed_calls": 15,
+      "median_detected_delay_s": 0.0,
+      "roc_auc": 0.6684027777777779,
+      "average_precision": 0.6649305555555556
+    }
+  },
+  "fusion": {
+    "windows": 48,
+    "groups": 12,
+    "rules": {
+      "precision": 0.9,
+      "recall": 0.375,
+      "f1": 0.5294117647058824,
+      "confusion": [
+        [
+          23,
+          1
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "missed_calls": 15,
+      "median_detected_delay_s": 0.0,
+      "roc_auc": 0.6684027777777779,
+      "average_precision": 0.6649305555555556
+    },
+    "model": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": [
+        [
+          23,
+          1
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "missed_calls": 24,
+      "median_detected_delay_s": null,
+      "roc_auc": 0.513888888888889,
+      "average_precision": 0.4962487196409832
+    },
+    "brier": 0.266630607269512,
+    "combined": {
+      "precision": 0.8181818181818182,
+      "recall": 0.375,
+      "f1": 0.5142857142857142,
+      "confusion": [
+        [
+          22,
+          2
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "missed_calls": 15,
+      "median_detected_delay_s": 0.0,
+      "roc_auc": 0.6484375,
+      "average_precision": 0.6588373655913978
+    }
+  }
+}
