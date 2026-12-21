@@ -75,3 +75,5 @@ fraud_detector/uploads/*
 !fraud_detector/uploads/.gitkeep
 *.joblib
 *.jsonl
+.local-data/
+*.npz

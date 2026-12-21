@@ -72,7 +72,9 @@ class Detector:
     def __init__(self, model=None):
         self.model = model
         self.history = deque(maxlen=8)
+        self.last_hit = None
         self.peak = 0
+        self.stream = None
 
     def update(self, text, second, audio=None):
         text = MASK.sub("•••", text.strip())[:500]
@@ -90,7 +92,28 @@ class Detector:
         ]:
             if required <= evidence:
                 score, reason = value, label
-        if self.model is not None:
+        if isinstance(self.model, tuple):
+            from .temporal import Stream
+
+            # Native-script Hindi was absent from the training sources.
+            if re.search(r"[\u0900-\u097f]", text):
+                self.stream = None
+            elif self.stream is None:
+                self.stream = Stream(self.model)
+            hit = (
+                self.stream is not None
+                and self.stream.update(text, second) >= self.stream.threshold
+            )
+            confirmed = (
+                hit and self.last_hit is not None and 0 < second - self.last_hit <= 6
+            )
+            self.last_hit = second if hit else None
+            if confirmed and evidence and score < 55:
+                score, reason = (
+                    55,
+                    "Experimental conversation model flagged this sequence",
+                )
+        elif self.model is not None:
             from .research import predict
 
             estimate = predict(self.model, " ".join(r[1] for r in recent), audio)
