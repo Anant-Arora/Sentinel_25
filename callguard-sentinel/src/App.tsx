@@ -247,6 +247,13 @@ export default function App() {
             Last 40 speech windows{" "}
             <span>{last && last.ms + " ms server time"}</span>
           </footer>
+          {last?.diagnostics && (
+            <div style={{padding:"14px",border:"1px solid #8194aa55",borderRadius:14,marginTop:14}}>
+              <strong>Stream health</strong>
+              <p>Signal · {last.diagnostics.signal} · {last.diagnostics.skipped} skipped windows</p>
+              <small>Server p95 · {last.diagnostics.p95} ms across up to 40 speech windows</small>
+            </div>
+          )}
           <h2>Evidence timeline</h2>
           <div className="timeline">
             {!last && (
@@ -262,6 +269,11 @@ export default function App() {
                   {clock(r.time)} · {r.language.toUpperCase()}{" "}
                   <span>{r.score} / 100</span>
                 </footer>
+                {r.diagnostics && <small>
+                  {r.diagnostics.reset && "Audio gap · context restarted · "}
+                  {r.diagnostics.phase}
+                  {r.diagnostics.since != null && " since " + clock(r.diagnostics.since)}
+                </small>}
                 <p>{r.text}</p>
                 {r.evidence.map((e) => (
                   <em key={e}>{e}</em>

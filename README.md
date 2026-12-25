@@ -4,6 +4,14 @@
 
 [Original hackathon demo](https://youtu.be/YU1fMJLZbEQ) · [Call interface](callguard-sentinel/src/App.tsx) · [Detection rules](sentinel/detector.py) · [Experiments](sentinel/research.py)
 
+## Streaming diagnostics
+
+[Continuity tracking](sentinel/continuity.py) isolates each listener. A skipped three-second window resets the evidence buffer and temporal model state while retaining the call's historical peak. After more than 18 seconds between speech updates, old semantic context expires. Existing warning thresholds remain unchanged.
+
+The timeline distinguishes warning onset, escalation, continuation and clearance. The stream panel reports skipped windows and nearest-rank p95 server processing time over up to 40 speech results, including queue delay. Audio flags use the existing frame statistics for clipping and low activity. These are engineering diagnostics, not estimates of scam probability or accuracy. A cleared warning does not establish that a caller is trustworthy.
+
+Run `python -m unittest test_continuity` with NumPy installed to check state transitions, skipped windows, latency and context expiration.
+
 ## External audio validation
 
 [Phase 7 results and reproduction steps](results/phase7.md) compare four policies on English spam and non-spam recordings. Extra account, callback and risk cues are experimental. Set `PHONE_CONTEXT=1` and select English to enable them. The existing defaults stay unchanged. Set `WARM_MODELS=1` to load weights before the server accepts calls.

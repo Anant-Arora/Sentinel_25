@@ -1,4 +1,5 @@
 export type Reading = {
+  diagnostics?: { phase: string; signal: string; skipped: number; reset: boolean; since: number | null; p95: number };
   time: number;
   score: number;
   peak: number;

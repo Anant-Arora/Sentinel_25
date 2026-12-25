@@ -79,6 +79,10 @@ class Detector:
 
     def update(self, text, second, audio=None):
         text = MASK.sub("•••", text.strip())[:500]
+        if self.history and not 0 < second - self.history[-1][0] <= 18:
+            self.history.clear()
+            self.stream = None
+            self.last_hit = None
         self.history.append((second, text, cues(text)))
         recent = [(s, t, c) for s, t, c in self.history if 0 <= second - s <= 18]
         evidence = set().union(*(r[2] for r in recent))

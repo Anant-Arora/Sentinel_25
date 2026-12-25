@@ -14,6 +14,7 @@ import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
+from .continuity import Continuity
 from .detector import Detector, acoustics
 
 
@@ -87,11 +88,15 @@ def transcribe(data, language=None):
 
 async def analyze(ws, queue, language):
     loop = asyncio.get_running_loop()
-    detector = Detector(
-        phone_context=language == "en" and os.getenv("PHONE_CONTEXT") == "1"
-    )
+    phone = language == "en" and os.getenv("PHONE_CONTEXT") == "1"
+    detector = Detector(phone_context=phone)
+    continuity = Continuity(WINDOW)
     while True:
         second, data, received = await queue.get()
+        if continuity.advance(second):
+            peak = detector.peak
+            detector = Detector(phone_context=phone)
+            detector.peak = peak
         try:
             text, lang, audio = await loop.run_in_executor(
                 worker, transcribe, data, language
@@ -104,6 +109,8 @@ async def analyze(ws, queue, language):
                 )
                 event = dict(type="result", language=lang, **result)
             event["ms"] = round((time.monotonic() - received) * 1000)
+            if text:
+                event["diagnostics"] = continuity.observe(result["score"], audio, event["ms"])
             await ws.send_json(event)
         except WebSocketDisconnect:
             return
